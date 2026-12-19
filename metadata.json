@@ -1,0 +1,6 @@
+{
+  "name": "Sridhar Aquarium",
+  "description": "Premium aquarium fish, custom glass tanks, birds, pets, aquatic plants, accessories, and pan-India aquarium delivery from Sridhar Aquarium, Davangere, Karnataka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
