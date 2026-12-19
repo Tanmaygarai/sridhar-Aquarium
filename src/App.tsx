@@ -16,6 +16,7 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ProductFilter, ProductsSection } from './components/ProductsSection';
 import { ReviewsSection } from './components/ReviewsSection';
+import { ScrollReveal } from './components/ScrollReveal';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import {
   CategorySlug,
@@ -43,22 +44,40 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection />
-        <AboutSection />
-        <CategoriesSection
-          categories={INITIAL_CATEGORIES}
-          onExploreCategory={handleExploreCategory}
-        />
-        <ProductsSection
-          products={INITIAL_PRODUCTS}
-          activeFilter={productFilter}
-          onFilterChange={setProductFilter}
-        />
-        <CustomAquariumSection />
-        <GallerySection items={INITIAL_GALLERY_ITEMS} />
-        <DeliverySection />
-        <WhyChooseUsSection />
-        <ReviewsSection reviews={INITIAL_REVIEWS} />
-        <ContactSection />
+        <ScrollReveal>
+          <AboutSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <CategoriesSection
+            categories={INITIAL_CATEGORIES}
+            onExploreCategory={handleExploreCategory}
+          />
+        </ScrollReveal>
+        <ScrollReveal>
+          <ProductsSection
+            products={INITIAL_PRODUCTS}
+            activeFilter={productFilter}
+            onFilterChange={setProductFilter}
+          />
+        </ScrollReveal>
+        <ScrollReveal>
+          <CustomAquariumSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <GallerySection items={INITIAL_GALLERY_ITEMS} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <DeliverySection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <WhyChooseUsSection />
+        </ScrollReveal>
+        <ScrollReveal>
+          <ReviewsSection reviews={INITIAL_REVIEWS} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <ContactSection />
+        </ScrollReveal>
       </main>
 
       <Footer

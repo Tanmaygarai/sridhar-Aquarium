@@ -66,6 +66,145 @@
   }
 }
 
+@keyframes swimRight {
+  0% {
+    transform: translate3d(-16vw, 0, 0) scaleX(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  25% {
+    transform: translate3d(22vw, -18px, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(52vw, 14px, 0) scaleX(1);
+  }
+  75% {
+    transform: translate3d(82vw, -12px, 0) scaleX(1);
+  }
+  92% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(118vw, 6px, 0) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes swimLeft {
+  0% {
+    transform: translate3d(116vw, 0, 0) scaleX(-1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  30% {
+    transform: translate3d(76vw, 14px, 0) scaleX(-1);
+  }
+  60% {
+    transform: translate3d(38vw, -14px, 0) scaleX(-1);
+  }
+  90% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-18vw, 4px, 0) scaleX(-1);
+    opacity: 0;
+  }
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes sunbeamSway {
+  0%,
+  100% {
+    transform: rotate(-16deg) translate3d(0, 0, 0);
+    opacity: 0.16;
+  }
+  50% {
+    transform: rotate(-12deg) translate3d(28px, 0, 0);
+    opacity: 0.28;
+  }
+}
+
+@keyframes kelpSway {
+  0%,
+  100% {
+    transform: rotate(-4deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(5deg) scaleY(1.03);
+  }
+}
+
+@keyframes planktonDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  55% {
+    transform: translate3d(18px, -28vh, 0) scale(1.1);
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-12px, -55vh, 0) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes schoolSwim {
+  0% {
+    transform: translate3d(-22vw, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  35% {
+    transform: translate3d(26vw, -16px, 0);
+  }
+  65% {
+    transform: translate3d(68vw, 12px, 0);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(122vw, -4px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.4);
+    opacity: 0;
+  }
+}
+
 .bubble-rise {
   animation: bubbleRise var(--bubble-duration, 14s) linear infinite;
   animation-delay: var(--bubble-delay, 0s);
@@ -77,15 +216,106 @@
   will-change: transform, opacity;
 }
 
+.fish-swim-right {
+  animation: swimRight var(--fish-duration, 24s) linear infinite;
+  animation-delay: var(--fish-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.fish-swim-left {
+  animation: swimLeft var(--fish-duration, 30s) linear infinite;
+  animation-delay: var(--fish-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.fish-school-swim {
+  animation: schoolSwim var(--school-duration, 26s) linear infinite;
+  animation-delay: var(--school-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.fish-tail {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: tailWag 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sunbeam-ray {
+  animation: sunbeamSway var(--ray-duration, 12s) ease-in-out infinite;
+  animation-delay: var(--ray-delay, 0s);
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.kelp-sway {
+  transform-origin: bottom center;
+  animation: kelpSway var(--kelp-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--kelp-delay, 0s);
+  will-change: transform;
+}
+
+.plankton-drift {
+  animation: planktonDrift var(--plankton-duration, 16s) ease-in-out infinite;
+  animation-delay: var(--plankton-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.water-ripple {
+  animation: rippleExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.parallax-layer {
+  transform: translate3d(
+    calc(var(--px, 0px) * var(--p-factor, 1)),
+    calc(var(--py, 0px) * var(--p-factor, 1)),
+    0
+  );
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .bubble-rise,
-  .caustic-glow {
+  .caustic-glow,
+  .fish-swim-right,
+  .fish-swim-left,
+  .fish-school-swim,
+  .fish-tail,
+  .sunbeam-ray,
+  .kelp-sway,
+  .plankton-drift,
+  .water-ripple {
     animation: none;
     opacity: 0;
+  }
+
+  .parallax-layer {
+    transform: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
